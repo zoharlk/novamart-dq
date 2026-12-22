@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+
+# Personal learning exercises (kept locally, not part of the project)
+/exercises/
+/ex.py
+docs/LEARNING_PROGRESS.md
+
+# Generated data and reports (reproducible from the seed)
+/data/
+/reports/
