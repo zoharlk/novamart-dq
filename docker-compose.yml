@@ -1,7 +1,7 @@
-services:
-  postgres:
-    image: postgres:16-alpine
-    environment:
+services:                                  # List of containers
+  postgres:                                # Service name (used in: docker compose exec postgres)
+    image: postgres:16-alpine              # Which software and which version
+    environment:                           # Settings the image reads on startup
       POSTGRES_USER: ${POSTGRES_USER:?set it in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
       POSTGRES_DB: ${POSTGRES_DB:?set it in .env}
@@ -9,24 +9,24 @@ services:
       # 127.0.0.1 keeps the database reachable from this machine only
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-    mem_limit: 1g
-    healthcheck:
+      - postgres_data:/var/lib/postgresql/data   # volume name : path inside the container
+    mem_limit: 1g                          # Memory cap
+    healthcheck:                           # How to tell the service is ready
       # Use the container's network address: the temporary server that runs during
       # first-time setup does not listen there, so it cannot pass as healthy
       test: ["CMD-SHELL", "pg_isready -h $$(hostname) -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 5s
+      interval: 5s                         # Check every 5 seconds
       timeout: 5s
-      retries: 10
+      retries: 10                          # Give up after 10 failures
 
   mongo:
     image: mongo:7
     # Started only on request, to save RAM: docker compose --profile mongo up -d
-    profiles: ["mongo"]
+    profiles: ["mongo"]                    # Starts only when asked for
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?set it in .env}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set it in .env}
-    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    command: ["--wiredTigerCacheSizeGB", "0.25"]   # Extra startup flags
     ports:
       - "127.0.0.1:${MONGO_PORT:-27017}:27017"
     volumes:

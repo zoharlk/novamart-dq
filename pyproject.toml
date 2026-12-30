@@ -1,28 +1,34 @@
-[project]
+[project]                          # Who the project is
 name = "novamart-dq"
 version = "0.1.0"
 description = "Data quality and testing platform for a fictional e-commerce company"
 readme = "README.md"
-requires-python = ">=3.12,<3.13"
-dependencies = []
+requires-python = ">=3.12,<3.13"   # Which Python versions it supports
+dependencies = [
+    "faker>=40.83.0",
+    "numpy>=2.6.0",
+    "pandas>=3.1.2",
+    "psycopg[binary]>=3.3.11",
+    "python-dotenv>=1.2.5",
+]                  # Packages the code needs to run
 
 [dependency-groups]
 dev = [
     "pytest>=8",
     "ruff>=0.8",
-]
+]                                  # Packages needed only for development
 
-[build-system]
+[build-system]                     # How to turn the code into an installable package
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/novamart_dq"]
+packages = ["src/novamart_dq"]     # Where the package code lives
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests"]              # Where pytest looks for tests
 
-[tool.ruff]
+[tool.ruff]                        # Code style settings
 line-length = 100
 src = ["src", "tests"]
 
